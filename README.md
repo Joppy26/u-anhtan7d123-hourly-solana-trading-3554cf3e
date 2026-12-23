@@ -1,5 +1,10 @@
 # Hourly Solana Trading Bot
 
+[![make.fun · u-anhtan7d123-hourly-solana-trading-3554cf3e](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-3554cf3e.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-3554cf3e?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-3554cf3e)
+[![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-3554cf3e/Joppy26/u-anhtan7d123-hourly-solana-trading-3554cf3e/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-3554cf3e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-3554cf3e)
+[![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-3554cf3e/Joppy26/u-anhtan7d123-hourly-solana-trading-3554cf3e/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-3554cf3e?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-3554cf3e)
+
+
 ![badge](https://img.shields.io/badge/MakeFun-Joppy26%2Fu--anhtan7d123--hourly--solana--trading--3554cf3e-blue)
 ![rank](https://img.shields.io/badge/rank-Joppy26%2Fu--anhtan7d123--hourly--solana--trading--3554cf3e-lightgrey)
 ![reward](https://img.shields.io/badge/reward-Joppy26%2Fu--anhtan7d123--hourly--solana--trading--3554cf3e-green)
