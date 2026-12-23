@@ -28,11 +28,20 @@ earns its edge from exposure control and rotation:
   since entry, plus the equal-weight index move) sets exposure: broad
   strength goes to 96% with a momentum/beta tilt toward the strongest
   names; broad weakness cuts to 35% held only in the low-beta sleeve
-  (WETH, SOL, JITOSOL); in between it holds about 82% near equal weight
-  and rebalancing trims winners into laggards.
-- Per-position risk every hour: a -3.2% stop versus cost, and a trailing
-  exit once a position is up 4%+ and gives back 2.5% from its peak value.
-  Stopped names sit out 8 bars before re-entry.
+  (WETH, SOL, JITOSOL); in between it holds about 82% near equal weight.
+  Names down 4%+ over 8 bars and still under water since entry keep only
+  30% of target, with the freed weight rotated to the rest. Sell
+  proceeds land a bar after a review, so a next-bar completion pass tops
+  up remaining deficits instead of sitting on cash for 8 hours. An
+  equity drawdown past 6% scales exposure to 65%, past 10% forces the
+  shelter sleeve, and a 3.5%+ 4-hour index drop cuts to shelter
+  immediately rather than waiting for the next review.
+- Per-position risk every hour: a volatility-scaled stop versus cost
+  (2.8x hourly sigma, clamped 2.4%-5.5%, sigma shrunk toward a beta
+  prior), and a trailing exit keyed to peak price since the position
+  last grew, so partial sells cannot fake a give-back. Stopped names
+  sit out 8 bars before re-entry. A late one-time rotation clears the
+  8-trade minimum if a flat tape suppressed every review trade.
 - After exposure has been cut, a sharp 4-hour index drop that turns up
   triggers one 15%-of-equity dip buy into the defensive sleeve (at most
   once per 16 bars).
