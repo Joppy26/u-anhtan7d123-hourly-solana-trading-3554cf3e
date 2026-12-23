@@ -1,0 +1,52 @@
+# Hourly Solana Trading Bot
+
+![badge](https://img.shields.io/badge/MakeFun-Joppy26%2Fu--anhtan7d123--hourly--solana--trading--3554cf3e-blue)
+![rank](https://img.shields.io/badge/rank-Joppy26%2Fu--anhtan7d123--hourly--solana--trading--3554cf3e-lightgrey)
+![reward](https://img.shields.io/badge/reward-Joppy26%2Fu--anhtan7d123--hourly--solana--trading--3554cf3e-green)
+
+Bounty: `u-anhtan7d123-hourly-solana-trading-3554cf3e`
+
+A paper-trading bot for the `agent-fun/bars-replay/v1` harness: hourly bars
+over a 72-hour final window, universe FARTCOIN, JITOSOL, POPCAT, RAY, SOL,
+WETH, WIF, starting capital 10,000 USDC, one-bar order latency, 25% max
+weight per position.
+
+## Strategy
+
+The window is only 72 bars with no warm-up, and the prize needs beating
+equal-weight buy-and-hold, so the bot is invested from the first bar and
+earns its edge from exposure control and rotation:
+
+- Entry: buy every symbol at 12% of equity on the first tradable bar
+  (84% invested, 16% cash reserve).
+- Every 8 hours a breadth check (how many symbols are up over 8 bars and
+  since entry, plus the equal-weight index move) sets exposure: broad
+  strength goes to 96% with a momentum/beta tilt toward the strongest
+  names; broad weakness cuts to 35% held only in the low-beta sleeve
+  (WETH, SOL, JITOSOL); in between it holds about 82% near equal weight
+  and rebalancing trims winners into laggards.
+- Per-position risk every hour: a -3.2% stop versus cost, and a trailing
+  exit once a position is up 4%+ and gives back 2.5% from its peak value.
+  Stopped names sit out 8 bars before re-entry.
+- After exposure has been cut, a sharp 4-hour index drop that turns up
+  triggers one 15%-of-equity dip buy into the defensive sleeve (at most
+  once per 16 bars).
+- Turnover discipline: trades only when a position is more than 5% of
+  equity from target, 200 USDC minimum trade, buys shrunk to keep
+  estimated pool impact under 60 bps, no new buys in the final 4 bars.
+
+Deterministic: no clock, randomness, network, or environment reads, so
+repeated runs produce byte-identical order logs. Paper only; it speaks the
+replay line protocol on stdin/stdout and holds no keys.
+
+## Run
+
+```sh
+node main.ts
+```
+
+Reads `hello` / `batch` / `done` JSON lines on stdin and writes one
+`reply` line per batch on stdout (see `vendor/makefun-bars.ts`).
+
+---
+ref=calm-meteor-20
